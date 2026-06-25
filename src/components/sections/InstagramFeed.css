@@ -1,0 +1,118 @@
+.instagram-section {
+  padding: var(--spacing-xxl) 0;
+  background-color: var(--bg-color);
+  text-align: center;
+}
+
+.instagram-header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.instagram-subtitle {
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.instagram-title {
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  padding: 0 1rem;
+  max-width: 2000px;
+  margin: 0 auto;
+}
+
+.insta-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.insta-image-wrapper {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--border-color);
+  transition: all 0.4s ease;
+}
+
+.insta-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.insta-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(252, 252, 249, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.insta-icon {
+  color: var(--text-primary);
+  transform: scale(0.5);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Hover Effects */
+.insta-item:hover .insta-image-wrapper {
+  border-color: var(--accent-gold);
+}
+
+.insta-item:hover img {
+  transform: scale(1.05);
+}
+
+.insta-item:hover .insta-overlay {
+  opacity: 1;
+}
+
+.insta-item:hover .insta-icon {
+  transform: scale(1);
+}
+
+@media (max-width: 1200px) {
+  .instagram-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .insta-item:nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .instagram-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .insta-item:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .instagram-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .insta-item:nth-child(3) {
+    display: none;
+  }
+}
